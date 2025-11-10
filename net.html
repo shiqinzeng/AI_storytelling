@@ -1,0 +1,108 @@
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis.css" type="text/css" />
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis-network.min.js"> </script>
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+
+<style type="text/css">
+
+        #mynetwork {
+            width: 500px;
+            height: 500px;
+            background-color: #ffffff;
+            border: 1px solid lightgray;
+            position: relative;
+            float: left;
+        }
+
+        
+
+        
+
+        
+</style>
+
+</head>
+
+<body>
+<div id = "mynetwork"></div>
+
+
+<script type="text/javascript">
+
+    // initialize global variables.
+    var edges;
+    var nodes;
+    var network; 
+    var container;
+    var options, data;
+
+    
+    // This method is responsible for drawing the graph, returns the drawn network
+    function drawGraph() {
+        var container = document.getElementById('mynetwork');
+        
+        
+
+        // parsing and collecting nodes and edges from the python
+        nodes = new vis.DataSet([{"color": "#2A1F46", "id": "char1", "label": "char1", "shape": "dot", "size": 20}, {"color": "#6B7D6E", "id": " to get out of bed", "label": " to get out of bed", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to the doctor", "label": " to go to the doctor", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to get better at it", "label": " to get better at it", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to school", "label": " to go to school", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to sleep", "label": " to go to sleep", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take care of them", "label": " to take care of them", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to feed the kittens", "label": " to feed the kittens", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take care of it", "label": " to take care of it", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take care of kittens", "label": " to take care of kittens", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to feed the kittens.", "label": " to feed the kittens.", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be nervous", "label": " to be nervous", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have a fear", "label": " to have a fear", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be scared", "label": " to be scared", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " none", "label": " none", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have a cat", "label": " to have a cat", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have a kitten", "label": " to have a kitten", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to get a cat", "label": " to get a cat", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to buy a kitten", "label": " to buy a kitten", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to buy a cat", "label": " to buy a cat", "shape": "dot", "size": 10}, {"color": "#2A1F46", "id": "mother", "label": "mother", "shape": "dot", "size": 20}, {"color": "#6B7D6E", "id": " to go to the hospital", "label": " to go to the hospital", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have a baby", "label": " to have a baby", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take care of him", "label": " to take care of him", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have a baby.", "label": " to have a baby.", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to drink the milk", "label": " to drink the milk", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to drink it", "label": " to drink it", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to eat the milk", "label": " to eat the milk", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to drink it.", "label": " to drink it.", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to eat it", "label": " to eat it", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have sex with her", "label": " to have sex with her", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to his mother", "label": " to go to his mother", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have sex", "label": " to have sex", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to the store", "label": " to go to the store", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to ask for it", "label": " to ask for it", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to the kitchen", "label": " to go to the kitchen", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to the fridge", "label": " to go to the fridge", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to ask for a drink", "label": " to ask for a drink", "shape": "dot", "size": 10}, {"color": "#2A1F46", "id": "she", "label": "she", "shape": "dot", "size": 20}, {"color": "#2A1F46", "id": "he", "label": "he", "shape": "dot", "size": 20}, {"color": "#6B7D6E", "id": " to get a good job", "label": " to get a good job", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be a good person", "label": " to be a good person", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to get a good grade", "label": " to get a good grade", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be a good student", "label": " to be a good student", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to get a job", "label": " to get a job", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take care of the puppy", "label": " to take care of the puppy", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take the puppy home", "label": " to take the puppy home", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take care of the dog", "label": " to take care of the dog", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to take the puppy home.", "label": " to take the puppy home.", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be a good kid", "label": " to be a good kid", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be a good athlete", "label": " to be a good athlete", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to be a good sport", "label": " to be a good sport", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to the shelter", "label": " to go to the shelter", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to a shelter", "label": " to go to a shelter", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to go to the pound", "label": " to go to the pound", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to find a puppy", "label": " to find a puppy", "shape": "dot", "size": 10}, {"color": "#6B7D6E", "id": " to have money", "label": " to have money", "shape": "dot", "size": 10}]);
+        edges = new vis.DataSet([{"color": "#676567", "from": "char1", "label": "wants", "to": " to get out of bed"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to go to the doctor"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to get better at it"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to go to school"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to go to sleep"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to take care of them"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to feed the kittens"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to take care of it"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to take care of kittens"}, {"color": "#676567", "from": "char1", "label": "wants", "to": " to feed the kittens."}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to be nervous"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to have a fear"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to be scared"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " none"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to have a cat"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to have a kitten"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to get a cat"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to buy a kitten"}, {"color": "#676567", "from": "char1", "label": "needs", "to": " to buy a cat"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to go to the hospital"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to have a baby"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to go to the doctor"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to take care of him"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to have a baby."}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to drink the milk"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to drink it"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to eat the milk"}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to drink it."}, {"color": "#676567", "from": "mother", "label": "wants", "to": " to eat it"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to have sex with her"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to go to his mother"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to have sex"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to go to the store"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to ask for it"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to go to the kitchen"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to go to the fridge"}, {"color": "#676567", "from": "mother", "label": "needs", "to": " to ask for a drink"}, {"color": "#676567", "from": "she", "label": "wants", "to": " to go to the hospital"}, {"color": "#676567", "from": "she", "label": "wants", "to": " to have a baby"}, {"color": "#676567", "from": "she", "label": "wants", "to": " to go to the doctor"}, {"color": "#676567", "from": "she", "label": "wants", "to": " to take care of him"}, {"color": "#676567", "from": "she", "label": "wants", "to": " to have a baby."}, {"color": "#676567", "from": "she", "label": "needs", "to": " to have sex with her"}, {"color": "#676567", "from": "she", "label": "needs", "to": " to go to his mother"}, {"color": "#676567", "from": "she", "label": "needs", "to": " to have sex"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to get a good job"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to be a good person"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to get a good grade"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to be a good student"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to get a job"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to take care of the puppy"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to take the puppy home"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to take care of the dog"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to take care of it"}, {"color": "#676567", "from": "he", "label": "wants", "to": " to take the puppy home."}, {"color": "#676567", "from": "he", "label": "needs", "to": " to be a good kid"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to be a good athlete"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to be a good sport"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to go to the shelter"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to go to a shelter"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to go to the pound"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to find a puppy"}, {"color": "#676567", "from": "he", "label": "needs", "to": " to have money"}]);
+
+        // adding nodes and edges to the graph
+        data = {nodes: nodes, edges: edges};
+
+        var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": false,
+            "type": "continuous"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+        
+        
+
+        
+
+        network = new vis.Network(container, data, options);
+	 
+        
+
+
+        
+
+        return network;
+
+    }
+
+    drawGraph();
+
+</script>
+</body>
+</html>
